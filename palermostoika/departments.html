@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отдели</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <main class="wrap">
+    <nav class="dept-tabs" id="deptTabs" aria-label="Отдел"></nav>
+    <div class="dash dash--dept">
+      <aside class="dash__side">
+        <div class="sheet">
+          <h2>Приети запитвания</h2>
+          <div class="list-tools" style="margin-top:0"><span id="listCount"></span><span>чакащите са най-горе</span></div>
+          <ul class="inq-list" id="list"></ul>
+        </div>
+      </aside>
+      <section class="sheet detail" id="detail"></section>
+    </div>
+  </main>
+
+  <datalist id="ops">
+    <option value="Рязане на заготовката"></option>
+    <option value="Центроване"></option>
+    <option value="Струговане"></option>
+    <option value="Струговане отвън"></option>
+    <option value="Разстъргване"></option>
+    <option value="Нарязване на резба"></option>
+    <option value="Пробиване"></option>
+    <option value="Дълбоко пробиване"></option>
+    <option value="Фрезоване на шпонков канал"></option>
+    <option value="Термообработка"></option>
+    <option value="Шлифоване"></option>
+    <option value="Покритие"></option>
+    <option value="Контрол"></option>
+  </datalist>
+
+  <script src="js/rules.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/departments.js"></script>
+</body>
+</html>
