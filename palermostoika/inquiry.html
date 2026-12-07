@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запитване за вал</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="topbar"></div>
+
+  <!-- Измислен сайт на предприятие: формата стои на сайта на всяко предприятие (точка 4.1). -->
+  <header class="site-header">
+    <div class="site-header__in">
+      <div class="site-logo"><i></i> Примерен завод ООД</div>
+      <div class="site-nav" aria-hidden="true"><span>Начало</span><span>Какво произвеждаме</span><span>За нас</span><span class="is-here">Запитване</span></div>
+    </div>
+  </header>
+
+  <main class="wrap form-page">
+    <div id="formView">
+      <div class="inquiry-head">
+        <div>
+          <h1 id="pageTitle">Запитване за изработка</h1>
+          <p id="pageLead">Полетата със звездичка са задължителни. За останалите може да изберете „Не знам“.</p>
+        </div>
+        <button class="btn" type="button" id="loadExample">Зареди примера с вала</button>
+      </div>
+
+      <div class="notice notice--amber" id="clarify" hidden style="margin-bottom:16px"></div>
+
+      <form id="form" novalidate>
+        <section class="group">
+          <h2><span class="balloon">1</span> Какъв е детайлът</h2>
+          <div class="types" aria-label="Тип детайл">
+            <span class="type is-on">Вал</span>
+            <span class="type">Втулка <small>скоро</small></span>
+            <span class="type">Фланец <small>скоро</small></span>
+            <span class="type">Корпус <small>скоро</small></span>
+            <span class="type">Заварена конструкция <small>скоро</small></span>
+          </div>
+          <p class="muted small">Засега работи само „Вал“.</p>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">2</span> Контакт</h2>
+          <div class="row">
+            <div class="field"><label for="company">Фирма</label><input type="text" id="company" data-path="contact.company" autocomplete="organization"></div>
+            <div class="field" data-field="person"><label for="person">Лице за контакт<span class="req">*</span></label><input type="text" id="person" data-path="contact.person" autocomplete="name"></div>
+          </div>
+          <div class="row row--3">
+            <div class="field" data-field="email"><label for="email">Имейл<span class="req">*</span></label><input type="email" id="email" data-path="contact.email" autocomplete="email"></div>
+            <div class="field"><label for="phone">Телефон</label><input type="tel" id="phone" data-path="contact.phone" autocomplete="tel"></div>
+            <div class="field"><label for="country">Държава</label>
+              <select id="country" data-path="contact.country">
+                <option>България</option><option>Германия</option><option>Гърция</option><option>Румъния</option><option>Друга</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">3</span> Чертеж, скица или снимка</h2>
+          <div class="field" data-field="file">
+            <span class="label">Какво прикачвате?<span class="req">*</span></span>
+            <div class="seg" id="kind" role="radiogroup" aria-label="Вид на файла">
+              <label><input type="radio" name="kind" value="drawing" checked><span>Чертеж</span></label>
+              <label><input type="radio" name="kind" value="sketch"><span>Скица</span></label>
+              <label><input type="radio" name="kind" value="photo"><span>Снимка на мостра</span></label>
+            </div>
+            <label class="dropzone" style="margin-top:10px">
+              <input type="file" id="fileInput" multiple accept=".pdf,.dwg,.dxf,.step,.stp,.png,.jpg,.jpeg,.webp">
+              <b>Изберете файлове</b> или ги пуснете тук<br>
+              <span class="muted small">PDF, DWG, DXF, STEP или снимка. Нужен е поне един файл.</span>
+            </label>
+            <div id="fileList"></div>
+            <span class="hint">Файловете не се качват никъде. Пази се само името им.</span>
+          </div>
+          <div class="row">
+            <div class="field"><label for="revision">Ревизия на чертежа</label><input type="text" id="revision" data-path="revision" placeholder="напр. B"></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">4</span> Геометрия</h2>
+          <figure class="legend">
+            <svg viewBox="0 0 520 236" role="img" aria-label="Схема на стъпален вал с букви A до G, които съвпадат с полетата">
+              <g fill="#fbfcfd" stroke="#1d232b" stroke-width="1.6" stroke-linejoin="round">
+                <rect x="58" y="62" width="76" height="92"/>
+                <rect x="134" y="76" width="150" height="64"/>
+                <rect x="284" y="84" width="100" height="48"/>
+                <rect x="384" y="91" width="80" height="34"/>
+              </g>
+              <rect x="170" y="101" width="76" height="14" rx="7" fill="#fff" stroke="#1d232b" stroke-width="1.3"/>
+              <g stroke="#1d232b" stroke-width="0.9">
+                <line x1="392" y1="95.5" x2="464" y2="95.5"/><line x1="392" y1="120.5" x2="464" y2="120.5"/>
+              </g>
+              <g stroke="#667180" stroke-width="1" stroke-dasharray="5 4">
+                <line x1="58" y1="100" x2="230" y2="100"/><line x1="58" y1="116" x2="230" y2="116"/><line x1="230" y1="100" x2="230" y2="116"/>
+              </g>
+              <path d="M464 103 L456 108 L464 113" fill="none" stroke="#1d232b" stroke-width="1.2"/>
+              <line x1="40" y1="108" x2="484" y2="108" stroke="#1257c4" stroke-width="0.9" stroke-dasharray="14 4 3 4"/>
+              <g stroke="#1257c4" stroke-width="1" fill="none">
+                <line x1="58" y1="160" x2="58" y2="208"/><line x1="464" y1="131" x2="464" y2="208"/>
+                <line x1="58" y1="200" x2="464" y2="200"/>
+                <path d="M58 200 l8 -3.5 v7 z M464 200 l-8 -3.5 v7 z" fill="#1257c4"/>
+                <line x1="52" y1="62" x2="22" y2="62"/><line x1="52" y1="154" x2="22" y2="154"/>
+                <line x1="30" y1="62" x2="30" y2="154"/>
+                <path d="M30 62 l-3.5 8 h7 z M30 154 l-3.5 -8 h7 z" fill="#1257c4"/>
+                <line x1="334" y1="84" x2="334" y2="44"/>
+                <line x1="208" y1="101" x2="208" y2="44"/>
+                <line x1="424" y1="91" x2="424" y2="44"/>
+                <line x1="461" y1="110" x2="492" y2="150"/>
+                <line x1="100" y1="116" x2="100" y2="176"/>
+              </g>
+              <g font-family="Sofia Sans Condensed, Arial Narrow, Arial, sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">
+                <circle cx="261" cy="200" r="11" fill="#1257c4"/><text x="261" y="205">A</text>
+                <circle cx="30" cy="108" r="11" fill="#1257c4"/><text x="30" y="113">B</text>
+                <circle cx="334" cy="34" r="11" fill="#1257c4"/><text x="334" y="39">C</text>
+                <circle cx="208" cy="34" r="11" fill="#1257c4"/><text x="208" y="39">D</text>
+                <circle cx="424" cy="34" r="11" fill="#1257c4"/><text x="424" y="39">E</text>
+                <circle cx="497" cy="158" r="11" fill="#1257c4"/><text x="497" y="163">F</text>
+                <circle cx="100" cy="184" r="11" fill="#1257c4"/><text x="100" y="189">G</text>
+              </g>
+            </svg>
+            <figcaption class="legend__keys">
+              <span><span class="letter">A</span>обща дължина</span>
+              <span><span class="letter">B</span>най-голям диаметър</span>
+              <span><span class="letter">C</span>диаметър с допуск</span>
+              <span><span class="letter">D</span>шпонков канал</span>
+              <span><span class="letter">E</span>резба</span>
+              <span><span class="letter">F</span>центров отвор</span>
+              <span><span class="letter">G</span>осов отвор</span>
+            </figcaption>
+          </figure>
+          <div class="row">
+            <div class="field" data-field="length"><label for="length"><span class="letter">A</span>Обща дължина, mm<span class="req" data-req-nodrawing hidden>*</span></label><input type="text" inputmode="decimal" id="length" data-path="geometry.length" data-num></div>
+            <div class="field" data-field="maxDiameter"><label for="maxDiameter"><span class="letter">B</span>Най-голям диаметър, mm<span class="req" data-req-nodrawing hidden>*</span></label><input type="text" inputmode="decimal" id="maxDiameter" data-path="geometry.maxDiameter" data-num>
+              <span class="hint">Задължителни са, ако изпращате скица или снимка без чертеж.</span></div>
+          </div>
+          <div class="field"><label for="diameters"><span class="letter">C</span>Диаметри с допуск</label><input type="text" id="diameters" data-path="geometry.diameters" placeholder="напр. Ø30 k6 лагерни шийки; Ø25 h9">
+            <span class="hint">Само повърхностите, на които се сглобява нещо: лагер, зъбно колело, уплътнение.</span></div>
+          <div class="row">
+            <div class="field"><span class="label"><span class="letter">D</span>Има ли шпонкови канали?</span>
+              <div class="seg" data-seg="geometry.keyways">
+                <label><input type="radio" name="keyways" value="yes"><span>Да</span></label>
+                <label><input type="radio" name="keyways" value="no"><span>Не</span></label>
+                <label><input type="radio" name="keyways" value="unknown"><span>Не знам</span></label>
+              </div></div>
+            <div class="field"><span class="label"><span class="letter">F</span>Допустими ли са центрови отвори?</span>
+              <div class="seg" data-seg="geometry.centerHoles">
+                <label><input type="radio" name="centerHoles" value="yes"><span>Да</span></label>
+                <label><input type="radio" name="centerHoles" value="no"><span>Не</span></label>
+                <label><input type="radio" name="centerHoles" value="unknown"><span>Не знам</span></label>
+              </div>
+              <span class="hint">Малки отвори в челата, с които валът се захваща при обработка.</span></div>
+          </div>
+          <div class="field"><label for="threads"><span class="letter">E</span>Резби</label><input type="text" id="threads" data-path="geometry.threads" placeholder="напр. M20×1,5 в единия край"></div>
+          <div class="row">
+            <div class="field"><label for="boreD"><span class="letter">G</span>Осов отвор: диаметър, mm</label><input type="text" inputmode="decimal" id="boreD" data-path="geometry.boreD" data-num placeholder="ако има"></div>
+            <div class="field"><label for="boreL">Осов отвор: дължина, mm</label><input type="text" inputmode="decimal" id="boreL" data-path="geometry.boreL" data-num placeholder="ако има"></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">5</span> Точност</h2>
+          <div class="row">
+            <div class="field" data-field="tolerance"><label for="tolerance">Най-тесен допуск</label>
+              <select id="tolerance" data-path="accuracy.tolerance">
+                <option value="">Изберете</option>
+                <option value="IT5">IT5 и по-тесни</option>
+                <option value="IT6">IT6 (напр. h6, k6)</option>
+                <option value="IT7">IT7 (напр. h7, H7)</option>
+                <option value="IT8">IT8-IT9</option>
+                <option value="free">Свободни (±0,1 mm и по-широки)</option>
+                <option value="unknown">Не знам, уточнете с мен</option>
+              </select>
+              <span class="hint">k6 е допуск за лагерно сглобяване. Ако не сте сигурни, изберете „Не знам“.</span></div>
+            <div class="field" data-field="roughness"><label for="roughness">Грапавост на функционалните повърхности</label>
+              <select id="roughness" data-path="accuracy.roughness">
+                <option value="">Изберете</option>
+                <option value="0.4">Ra 0,4</option>
+                <option value="0.8">Ra 0,8</option>
+                <option value="1.6">Ra 1,6</option>
+                <option value="3.2">Ra 3,2</option>
+                <option value="6.3">Ra 6,3</option>
+                <option value="unknown">Не знам, уточнете с мен</option>
+              </select>
+              <span class="hint">Ra 0,8 и по-малко обикновено означава шлифоване.</span></div>
+          </div>
+          <div class="field"><label for="runout">Биене</label><input type="text" id="runout" data-path="accuracy.runout" placeholder="напр. 0,02 между лагерните шийки"></div>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">6</span> Материал и обработка</h2>
+          <div class="row">
+            <div class="field" data-field="material"><label for="grade">Материал<span class="req">*</span></label>
+              <select id="grade" data-path="material.grade"></select></div>
+            <div class="field" id="otherWrap" hidden data-field="materialOther"><label for="other">Марка и стандарт<span class="req">*</span></label><input type="text" id="other" data-path="material.other" placeholder="напр. Ст45">
+              <span class="hint" id="materialHint"></span></div>
+          </div>
+          <div class="field" data-field="equivalent"><span class="label">Допуска ли се еквивалентен материал?</span>
+            <div class="seg" data-seg="material.equivalent">
+              <label><input type="radio" name="equivalent" value="yes"><span>Да</span></label>
+              <label><input type="radio" name="equivalent" value="no"><span>Не</span></label>
+            </div></div>
+          <div class="row">
+            <div class="field" data-field="heat"><label for="heat">Термообработка</label>
+              <select id="heat" data-path="processing.heat">
+                <option value="">Изберете</option>
+                <option value="none">Не е нужна</option>
+                <option value="qt">Подобряване</option>
+                <option value="quench">Обемно закаляване</option>
+                <option value="induction">Индукционно закаляване</option>
+                <option value="case">Цементация</option>
+                <option value="nitride">Азотиране</option>
+                <option value="unknown">Не знам, уточнете с мен</option>
+              </select></div>
+            <div class="field" id="hardnessWrap" hidden><label for="hardness">Твърдост и дълбочина</label><input type="text" id="hardness" data-path="processing.hardness" placeholder="напр. 50-55 HRC на шийките"></div>
+          </div>
+          <div class="row">
+            <div class="field"><span class="label">Нужно ли е шлифоване?</span>
+              <div class="seg" data-seg="processing.grinding">
+                <label><input type="radio" name="grinding" value="yes"><span>Да</span></label>
+                <label><input type="radio" name="grinding" value="no"><span>Не</span></label>
+                <label><input type="radio" name="grinding" value="unknown"><span>Не знам</span></label>
+              </div></div>
+            <div class="field"><label for="coating">Покритие</label>
+              <select id="coating" data-path="processing.coating">
+                <option value="">Изберете</option>
+                <option value="none">Без покритие</option>
+                <option value="zinc">Поцинковане</option>
+                <option value="oxide">Оксидиране</option>
+                <option value="other">Друго</option>
+                <option value="unknown">Не знам</option>
+              </select></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">7</span> Количество и срок</h2>
+          <div class="row row--3">
+            <div class="field" data-field="quantity"><label for="quantity">Количество, бр.<span class="req">*</span></label><input type="text" inputmode="numeric" id="quantity" data-path="commercial.quantity" data-num></div>
+            <div class="field"><label for="repeat">Повторяемост</label>
+              <select id="repeat" data-path="commercial.repeat">
+                <option value="once">Еднократна поръчка</option>
+                <option value="series">Серия</option>
+                <option value="yearly">Годишна поръчка</option>
+              </select></div>
+            <div class="field" data-field="lead"><label for="leadWeeks">Желан срок, седмици<span class="req">*</span></label><input type="text" inputmode="decimal" id="leadWeeks" data-path="commercial.leadWeeks" data-num></div>
+          </div>
+          <div class="row">
+            <div class="field"><label for="delivery">Доставка</label><input type="text" id="delivery" data-path="commercial.delivery" placeholder="напр. до склад в Пловдив"></div>
+            <div class="field"><label for="certificate">Сертификат за материала</label>
+              <select id="certificate" data-path="commercial.certificate">
+                <option value="none">Не е нужен</option>
+                <option value="2.2">Сертификат 2.2</option>
+                <option value="3.1">Сертификат 3.1</option>
+              </select></div>
+          </div>
+          <div class="field"><label class="check"><input type="checkbox" data-path="commercial.report"> Искам контролен протокол с измерените размери</label></div>
+          <div class="field"><label for="note">Бележка</label><textarea id="note" data-path="note" placeholder="За какво служи детайлът, какво още трябва да знаем"></textarea></div>
+        </section>
+
+        <section class="group">
+          <h2><span class="balloon">8</span> Поверителност</h2>
+          <div class="field" data-field="consent"><label class="check"><input type="checkbox" id="consent" data-path="privacy.consent"> <span>Съгласен съм данните и чертежите да се използват само за изготвяне на оферта.<span class="req">*</span></span></label></div>
+          <div class="field"><label class="check"><input type="checkbox" data-path="privacy.nda"> Искам споразумение за поверителност (NDA), преди да разгледате чертежите.</label></div>
+        </section>
+      </form>
+    </div>
+
+    <div id="doneView" class="sheet done" hidden></div>
+  </main>
+
+  <!-- Лента най-долу: пълнотата и бутонът за изпращане са винаги на едно място. -->
+  <div class="sendbar" id="sendbar">
+    <div class="sendbar__in">
+      <div class="sendbar__pct">
+        <b id="pct">0%</b><span>попълнено</span>
+        <div class="progress"><div class="progress__fill" id="pctBar" style="width:0%"></div></div>
+      </div>
+      <div class="sendbar__missing" id="missing" aria-live="polite"></div>
+      <button class="btn btn--primary btn--big" type="submit" form="form" id="submitBtn">Изпрати запитването</button>
+    </div>
+  </div>
+
+  <script src="js/rules.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/inquiry.js"></script>
+</body>
+</html>
