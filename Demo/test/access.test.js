@@ -124,6 +124,43 @@ test('sales sees full inquiry details and can accept it', async () => {
   assert.equal(updated.inquiry.details.status, 'accepted');
 });
 
+test('sales can generate and mark an offer as sent', async () => {
+  const session = await login('sales@demo.local');
+  const row = app.db.prepare('SELECT payload FROM inquiries WHERE id = ?').get(27);
+  const originalPayload = row.payload;
+  const inquiry = JSON.parse(originalPayload);
+  inquiry.status = 'pricing';
+  Object.assign(inquiry.steps, {
+    salesAccepted: true,
+    rdRoute: true,
+    engModel: true,
+    engTimes: true,
+    engPrice: true,
+    procSupplier: true,
+    procPrice: true,
+    salesSent: false,
+  });
+  inquiry.rd = { ...inquiry.rd, blankD: 60, blankL: 340, route: [{ op: 'Струговане', group: 'lathe', note: '' }] };
+  inquiry.proc = { ...inquiry.proc, pricePerKg: 2, certCost: 0, services: [] };
+  inquiry.eng = { ...inquiry.eng, times: [{ setup: 30, run: 2, rate: 55 }], marginPct: 20, rangePct: 10, leadWeeks: 4 };
+
+  try {
+    app.db.prepare('UPDATE inquiries SET payload = ? WHERE id = ?').run(JSON.stringify(inquiry), 27);
+    const response = await fetch(`${origin}/api/inquiries/27/offer`, {
+      method: 'POST',
+      headers: session.headers,
+      body: JSON.stringify({}),
+    });
+    assert.equal(response.status, 200);
+    const payload = await response.json();
+    assert.equal(payload.inquiry.details.status, 'sent');
+    assert.equal(payload.inquiry.details.steps.salesSent, true);
+    assert.match(payload.inquiry.details.messages.at(-1).text, /ориентировъчната цена/);
+  } finally {
+    app.db.prepare('UPDATE inquiries SET payload = ? WHERE id = ?').run(originalPayload, 27);
+  }
+});
+
 test('customer intake is public and the returned follow-up token exposes only customer data', async () => {
   const response = await fetch(`${origin}/api/customer/inquiries`, {
     method: 'POST',

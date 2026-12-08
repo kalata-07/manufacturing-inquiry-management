@@ -850,13 +850,14 @@ function createServer(options = {}) {
               return sendJson(res, 200, { inquiry: shaped });
             }
             if (Rules.progress(inquiry) < 95) throw new HttpError(422, 'Офертата може да се изпрати след приключване на задачите на отделите.');
+            const settings = getPlantSettings(db);
+            const text = Rules.offerText(inquiry, settings);
             inquiry.steps.salesSent = true;
             inquiry.status = 'sent';
-            const text = Rules.offerText(inquiry);
             inquiry.messages.push({ from: 'sales', at: new Date().toISOString(), text });
             addHistory(inquiry, 'sales', 'Офертата е отбелязана като изпратена (демо; имейл не е изпратен).');
             saveInquiry(db, inquiry);
-            const shaped = shapeInquiry(user.role, inquiry, getPlantSettings(db));
+            const shaped = shapeInquiry(user.role, inquiry, settings);
             const tokenRow = db.prepare('SELECT public_token FROM inquiries WHERE id = ?').get(inquiry.id);
             shaped.details.customerFollowup = `/index.html?view=customer&token=${encodeURIComponent(tokenRow.public_token)}`;
             return sendJson(res, 200, { inquiry: shaped });
