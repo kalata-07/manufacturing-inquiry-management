@@ -189,7 +189,7 @@ function renderLogin(errorMessage = '') {
     <section class="login-story" aria-labelledby="customer-entry-heading">
       ${brandMarkup()}
       <div class="login-copy">
-        <h1 id="customer-entry-heading">Запитване за изработка на вал</h1>
+        <h1 id="customer-entry-heading">Запитване за изработка на детайл (вал)</h1>
         <p>Изпратете чертежа и известните параметри. Ако не знаете технически отговор, оставете полето празно — екипът ще уточни.</p>
         <a class="button button-primary customer-start" href="/?view=customer">Започни клиентското запитване ${icon('arrow')}</a>
       </div>
