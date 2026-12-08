@@ -186,38 +186,41 @@ function shaftSketch() {
 function renderLogin(errorMessage = '') {
   state.user = null;
   app.innerHTML = `<main class="login-page">
-    <section class="login-story" aria-label="За системата">
+    <section class="login-story" aria-labelledby="customer-entry-heading">
       ${brandMarkup()}
       <div class="login-copy">
-        <h1>От чертеж до оферта. Без изгубена стъпка.</h1>
-        <p>Една обща работна карта свързва търговеца, технолога, инженера и снабдяването — с ясни задачи и следа от всяко решение.</p>
-        ${shaftSketch()}
+        <h1 id="customer-entry-heading">Запитване за изработка на вал</h1>
+        <p>Изпратете чертежа и известните параметри. Ако не знаете технически отговор, оставете полето празно — екипът ще уточни.</p>
+        <a class="button button-primary customer-start" href="/?view=customer">Започни клиентското запитване ${icon('arrow')}</a>
       </div>
-      <p class="login-footnote">Демонстрационни данни · Локално приложение · Вътрешен достъп по роли</p>
+      <div class="login-art" aria-hidden="true">${shaftSketch()}</div>
+      <p class="login-footnote">Демонстрационни данни · Локално приложение</p>
     </section>
-    <section class="login-panel">
+    <section class="login-panel" aria-labelledby="staff-entry-heading">
       <div class="login-card">
-        <span class="demo-chip">Локална демонстрация</span>
-        <h2>Вход за екипа</h2>
-        <p>Въведете фирмения си профил, за да отворите задачите на вашия отдел.</p>
-        ${errorMessage ? `<div class="notice error" role="alert">${esc(errorMessage)}</div>` : ''}
-        <form class="login-form" id="login-form">
-          <label for="login-email">Имейл адрес
-            <input id="login-email" name="email" type="email" autocomplete="username" required>
-          </label>
-          <label for="login-password">Парола
-            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-          </label>
-          <button class="button button-primary" type="submit">Влез в работната карта ${icon('arrow')}</button>
-        </form>
+        <div class="staff-heading">
+          <span class="demo-chip">Вътрешен достъп</span>
+          <h2 id="staff-entry-heading">Входове за екипа</h2>
+          <p>Изберете профила на вашата роля или въведете фирмените си данни.</p>
+        </div>
+        <div class="staff-access-layout">
         <div class="demo-access">
-          <h3>Примерни профили</h3>
-          <p>Паролата за всички е <b>Demo2026!</b>. Бутонът попълва полетата, без да влиза автоматично.</p>
+          <h3>Входове по роли</h3>
+          <p>Демо профилите попълват полетата за вход; натиснете „Влез“ за достъп.</p>
           <div class="demo-accounts">${sampleAccounts.map(([email, role]) => `<button class="demo-account" type="button" data-action="fill-login" data-email="${esc(email)}">${esc(role)}</button>`).join('')}</div>
         </div>
-        <div class="login-links">
-          <span>Клиент сте?</span>
-          <a href="/?view=customer">Изпратете запитване</a>
+        <div class="staff-form-area">
+          ${errorMessage ? `<div class="notice error" role="alert">${esc(errorMessage)}</div>` : ''}
+          <form class="login-form" id="login-form">
+            <label for="login-email">Имейл адрес
+              <input id="login-email" name="email" type="email" autocomplete="username" required>
+            </label>
+            <label for="login-password">Парола
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-primary" type="submit">Влез в работната карта ${icon('arrow')}</button>
+          </form>
+        </div>
         </div>
       </div>
     </section>
