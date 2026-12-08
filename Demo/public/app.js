@@ -642,7 +642,7 @@ function fillCustomerSample(form) {
     heat: 'none',
     hardness: '',
     grinding: 'no',
-    coating: 'none',
+    coating: 'Не е необходимо',
     quantity: 10,
     leadWeeks: 8,
     repeat: 'once',
