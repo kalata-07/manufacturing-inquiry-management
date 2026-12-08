@@ -69,6 +69,21 @@ test('procurement sees only its task fields and cannot open unaccepted inquiries
   assert.equal(hidden.status, 403);
 });
 
+test('engineering sees accepted work while it waits for the R&D route', async () => {
+  const session = await login('engineering@demo.local');
+  const workspace = await fetch(`${origin}/api/workspace`, { headers: session.headers });
+  const payload = await workspace.json();
+  const inquiry = payload.inquiries.find((item) => item.id === 27);
+  assert.ok(inquiry);
+  assert.equal(inquiry.taskState, 'wait');
+
+  const detail = await fetch(`${origin}/api/inquiries/27`, { headers: session.headers });
+  assert.equal(detail.status, 200);
+
+  const hidden = await fetch(`${origin}/api/inquiries/25`, { headers: session.headers });
+  assert.equal(hidden.status, 403);
+});
+
 test('department accounts cannot make sales decisions or access administration', async () => {
   const session = await login('rd@demo.local');
   const decision = await fetch(`${origin}/api/inquiries/27/decision`, {

@@ -79,6 +79,12 @@ function publicUser(user) {
   return { id: user.id, email: user.email, name: user.name, role: user.role, roleLabel: ROLES[user.role] };
 }
 
+function departmentKey(role) {
+  if (role === 'procurement') return 'proc';
+  if (role === 'engineering') return 'eng';
+  return role;
+}
+
 function initDatabase(db) {
   db.exec(`
     PRAGMA foreign_keys = ON;
@@ -241,7 +247,7 @@ function requireCsrf(req, session) {
 }
 
 function inquirySummary(inquiry, role, settings) {
-  const state = role === 'sales' ? 'review' : Rules.deptState(inquiry, role);
+  const state = role === 'sales' ? 'review' : Rules.deptState(inquiry, departmentKey(role));
   const computed = Rules.autoCheck(inquiry, settings);
   return {
     id: inquiry.id,
@@ -262,7 +268,7 @@ function inquirySummary(inquiry, role, settings) {
 function canReadInquiry(role, inquiry) {
   if (role === 'sales') return true;
   if (!['rd', 'procurement', 'engineering'].includes(role)) return false;
-  return Rules.deptState(inquiry, role === 'procurement' ? 'proc' : role) !== 'none';
+  return Rules.deptState(inquiry, departmentKey(role)) !== 'none';
 }
 
 function shapeInquiry(role, inquiry, settings) {

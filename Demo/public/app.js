@@ -576,6 +576,7 @@ function customerFormMarkup(token, record) {
     ${state.customerSuccess ? successMarkup(state.customerSuccess) : `<div class="customer-heading"><h1>${inFollowUp ? `Допълване на запитване №${inquiry.id}` : 'Запитване за изработка на вал'}</h1><p>${inFollowUp ? 'Попълнете липсващите технически данни. Търговецът ще ги получи в същата работна карта.' : 'Изпратете чертежа и основните параметри. Ако не знаете технически отговор, оставете полето празно — екипът ще уточни.'}</p></div>
       <div class="customer-layout">
         <form class="customer-form-sheet" id="customer-form" data-token="${esc(token || '')}" data-completeness="${inFollowUp ? esc(inquiry.completeness?.pct ?? 0) : ''}">
+          ${!inFollowUp ? `<div class="sample-fill"><div><b>Демо пример №24</b><p>Заявка на вал от „Хидро Пример ООД“. Данните са примерни.</p></div><button class="button button-small" type="button" data-action="fill-customer-sample">Зареди примерните данни</button></div><p class="visually-hidden" id="sample-fill-status" aria-live="polite"></p>` : ''}
           ${!inFollowUp ? `<section class="form-section"><h2>Контакт за отговор</h2><p>Задължителни са фирмата, лицето, имейлът и телефонът.</p><div class="field-grid">
             <div class="field"><label for="customer-company">Фирма *</label><input id="customer-company" name="company" required maxlength="160" autocomplete="organization"></div>
             <div class="field"><label for="customer-person">Лице за контакт *</label><input id="customer-person" name="person" required maxlength="120" autocomplete="name"></div>
@@ -617,6 +618,52 @@ function customerFormMarkup(token, record) {
         <aside class="customer-aside"><h2>Нека започнем с известното</h2><p>Не е нужно да знаете всеки технически параметър. Чертежът и основните размери помагат на екипа да зададе точните въпроси.</p><div class="customer-progress"><span id="form-progress"></span></div><p id="form-progress-label">0% готово</p><p>Файлът се съхранява локално в демонстрацията и се вижда само от търговеца, R&D и инженерите.</p></aside>
       </div>`}
   </div>`;
+}
+
+function fillCustomerSample(form) {
+  const values = {
+    company: 'Хидро Пример ООД',
+    person: 'Иван Петров',
+    email: 'ivan.petrov@example.com',
+    phone: '+359 88 000 0024',
+    length: 670,
+    maxDiameter: 240,
+    diameters: 'Ø120 h6; Ø160 h7; отвор Ø100 H8, дълбочина 100',
+    boreD: 40,
+    boreL: 450,
+    keyways: 'no',
+    threads: 'M80×1,5, дължина 90',
+    centerHoles: 'no',
+    grade: 'other',
+    other: 'Ст45',
+    tolerance: 'IT6',
+    roughness: '1.6',
+    runout: '',
+    heat: 'none',
+    hardness: '',
+    grinding: 'no',
+    coating: 'Не е необходимо',
+    quantity: 10,
+    leadWeeks: 8,
+    repeat: 'once',
+    certificate: '3.1',
+    delivery: '',
+    note: 'Здравейте, търсим цена за 10 броя вал по приложените чертежи. Материал Ст45, срок 8 седмици.',
+  };
+  for (const [name, value] of Object.entries(values)) {
+    const field = form.elements.namedItem(name);
+    if (!field) throw new Error(`Полето „${name}“ не е намерено във формата.`);
+    field.value = String(value);
+  }
+  for (const name of ['report', 'nda', 'consent']) {
+    const field = form.elements.namedItem(name);
+    if (!field) throw new Error(`Полето „${name}“ не е намерено във формата.`);
+    field.checked = false;
+  }
+  const fileInput = form.querySelector('input[type="file"]');
+  if (fileInput) fileInput.value = '';
+  updateFormProgress();
+  document.getElementById('sample-fill-status').textContent = 'Примерът е зареден. Прикачете свой чертеж и потвърдете съгласието преди изпращане.';
 }
 
 function choiceOptions(current, choices) {
@@ -857,6 +904,10 @@ document.addEventListener('click', async (event) => {
       document.getElementById('login-email').value = button.dataset.email;
       document.getElementById('login-password').value = 'Demo2026!';
       document.getElementById('login-password').focus();
+    } else if (action === 'fill-customer-sample') {
+      const form = button.closest('#customer-form');
+      if (!form) throw new Error('Клиентската форма не е намерена.');
+      fillCustomerSample(form);
     } else if (action === 'navigate') {
       event.preventDefault();
       state.page = button.dataset.page;
