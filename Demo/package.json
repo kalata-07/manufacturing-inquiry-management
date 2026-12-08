@@ -1,0 +1,14 @@
+{
+  "name": "manufacturing-inquiry-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Locally runnable, role-restricted manufacturing inquiry application demo",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite server.js",
+    "dev": "node --watch --experimental-sqlite server.js",
+    "test": "node --experimental-sqlite --test"
+  }
+}
